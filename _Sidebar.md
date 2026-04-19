@@ -24,6 +24,7 @@
 ### 🎮 For Developers
 
 - [Creating a Gamemode](Creating-a-Gamemode)
+- [Nexus API Overview](Nexus-api-overview)
 - [NexusGame Interface](NexusGame-Interface)
 - [GameMeta Annotation](GameMeta-Annotation)
 - [Creating Maps](Creating-Maps)
