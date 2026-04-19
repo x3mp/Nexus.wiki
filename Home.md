@@ -23,18 +23,19 @@ Nexus is a gamemode-agnostic, horizontally scalable minigame instance management
 
 ## For Server Operators
 
-| Page                                               | Description                                                 |
-| -------------------------------------------------- | ----------------------------------------------------------- |
-| [Setting Up Turrets](setting-up-turrets)           | Registering turrets, drain for maintenance, heartbeat agent |
-| [Map Rotation](map-rotation)                       | RANDOM, ROUND_ROBIN, and VOTE rotation strategies           |
-| [Scaling Horizontally](scaling-horizontally)       | Adding turrets and hub nodes without code changes           |
-| [Commands & Permissions](commands-and-permissions) | All commands, permission nodes, and LuckPerms examples      |
+| Page                                               | Description                                                                 |
+| -------------------------------------------------- | --------------------------------------------------------------------------- |
+| [Setting Up Turrets](setting-up-turrets)           | Registering turrets, drain for maintenance, heartbeat agent                 |
+| [Map Rotation](map-rotation)                       | RANDOM, ROUND_ROBIN, and VOTE rotation strategies                           |
+| [Scaling Horizontally](scaling-horizontally)       | Adding turrets and hub nodes without code changes                           |
+| [Multi-Hub Setup](multi-hub-setup)                 | Running multiple hub nodes, scoped hubs, Velocity config, graceful shutdown |
+| [Commands & Permissions](commands-and-permissions) | All commands, permission nodes, and LuckPerms examples                      |
 
 ## For Developers
 
 | Page                                       | Description                                                               |
 | ------------------------------------------ | ------------------------------------------------------------------------- |
-| [nexus-api Overview](nexus-api-overview)   | Dependency setup, what's in the API, minimum checklist — start here       |
+| [Nexus API Overview](nexus-api-overview)   | Dependency setup, what's in the API, minimum checklist — start here       |
 | [Creating a Gamemode](creating-a-gamemode) | End-to-end walkthrough: dependency setup to first match                   |
 | [NexusGame Interface](nexusgame-interface) | `onMinionStart`, `onMinionEnd`, `canJoinMidGame` in depth                 |
 | [GameMeta Annotation](gamemeta-annotation) | Every field, its effect, and recommendations                              |

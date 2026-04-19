@@ -28,4 +28,13 @@
 - [NexusGame Interface](NexusGame-Interface)
 - [GameMeta Annotation](GameMeta-Annotation)
 - [Creating Maps](Creating-Maps)
-- [Map Rotation](Map-Rotation)
+
+---
+
+### ⚙️ For Server Operators
+
+- [Setting Up Turrets](setting-up-turrets)
+- [Map Rotation](map-rotation)
+- [Scaling Horizontally](scaling-horizontally)
+- [Multi-Hub Setup](multi-hub-setup)
+- [Commands & Permissions](commands-and-permissions)
