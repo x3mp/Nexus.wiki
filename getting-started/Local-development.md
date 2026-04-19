@@ -1,8 +1,4 @@
-# Local Development (Docker)
-
 Run a full Nexus network on a single machine using Docker for Redis and local Paper/Velocity instances.
-
----
 
 ## Docker Compose Setup
 
@@ -10,19 +6,21 @@ Create a `docker-compose.yml` in your dev folder:
 
 ```yaml
 services:
-  redis:
-    image: redis:7
-    ports:
-      - "6379:6379"
-    command: redis-server --loglevel warning
+    redis:
+        image: redis:7
+        ports:
+            - "6379:6379"
+        command: redis-server --loglevel warning
 ```
 
 Start it:
+
 ```bash
 docker compose up -d
 ```
 
 Verify Redis is reachable:
+
 ```bash
 redis-cli ping   # PONG
 ```
@@ -71,26 +69,26 @@ attempt-connection-order = ["hub"]
 
 ```yaml
 nexus:
-  redis:
-    host: "127.0.0.1"
-    port: 6379
+    redis:
+        host: "127.0.0.1"
+        port: 6379
 
-  turrets:
-    - id: "local"
-      host: "127.0.0.1"
-      max-minions: 5
-      total-ram-mb: 8192
-      api-key: ""
-      tags: ["all"]
+    turrets:
+        - id: "local"
+          host: "127.0.0.1"
+          max-minions: 5
+          total-ram-mb: 8192
+          api-key: ""
+          tags: ["all"]
 
-  matchmaking:
-    tick-interval-ms: 2000
+    matchmaking:
+        tick-interval-ms: 2000
 
-  minion:
-    boot-timeout-seconds: 60
+    minion:
+        boot-timeout-seconds: 60
 
-  hub:
-    return-server: "hub"
+    hub:
+        return-server: "hub"
 ```
 
 ---
@@ -214,10 +212,10 @@ redis-cli SMEMBERS nexus:minions
 
 ## Common Local Dev Issues
 
-| Symptom | Likely cause |
-|---------|-------------|
-| Matchmaker never fires | Turret not in Redis, status not `ONLINE`, or RAM check failing |
-| Minion marked `DEAD` immediately | `MINION_READY` not sent within `boot-timeout-seconds` |
-| Players not transferred to minion | Velocity doesn't know the server — check `nexus:servers` hash |
-| `GAME_START` not received on minion | Minion plugin not registered on `nexus:main` incoming channel |
-| Redis connection refused | Docker container not running, or wrong host/port in config |
+| Symptom                             | Likely cause                                                   |
+| ----------------------------------- | -------------------------------------------------------------- |
+| Matchmaker never fires              | Turret not in Redis, status not `ONLINE`, or RAM check failing |
+| Minion marked `DEAD` immediately    | `MINION_READY` not sent within `boot-timeout-seconds`          |
+| Players not transferred to minion   | Velocity doesn't know the server — check `nexus:servers` hash  |
+| `GAME_START` not received on minion | Minion plugin not registered on `nexus:main` incoming channel  |
+| Redis connection refused            | Docker container not running, or wrong host/port in config     |

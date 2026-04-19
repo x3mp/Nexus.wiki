@@ -1,16 +1,12 @@
-# Installation
-
----
-
 ## Requirements
 
-| Requirement | Version |
-|-------------|---------|
-| Java | 21+ |
-| Paper | 1.21.x |
-| Velocity | 3.x |
-| Redis | 6.x+ |
-| Maven | 3.9+ (build only) |
+| Requirement | Version           |
+| ----------- | ----------------- |
+| Java        | 21+               |
+| Paper       | 1.21.x            |
+| Velocity    | 3.x               |
+| Redis       | 6.x+              |
+| Maven       | 3.9+ (build only) |
 
 ---
 
@@ -26,10 +22,10 @@ mvn clean install -DskipTests
 
 This produces two JARs:
 
-| JAR | Destination |
-|-----|-------------|
-| `nexus-hub/target/nexus-hub-1.0.0-SNAPSHOT.jar` | Hub server `plugins/` folder |
-| `nexus-velocity/target/nexus-velocity-1.0.0-SNAPSHOT.jar` | Velocity `plugins/` folder |
+| JAR                                                       | Destination                  |
+| --------------------------------------------------------- | ---------------------------- |
+| `nexus-hub/target/nexus-hub-1.0.0-SNAPSHOT.jar`           | Hub server `plugins/` folder |
+| `nexus-velocity/target/nexus-velocity-1.0.0-SNAPSHOT.jar` | Velocity `plugins/` folder   |
 
 `nexus-api` is installed to your local Maven repository (`~/.m2`) so game plugins can depend on it.
 
@@ -40,6 +36,7 @@ This produces two JARs:
 Nexus requires a running Redis instance reachable by all hub servers and the Velocity proxy.
 
 **Docker (quickest):**
+
 ```bash
 docker run -d --name nexus-redis -p 6379:6379 redis:7
 ```
@@ -56,6 +53,7 @@ docker run -d --name nexus-redis -p 6379:6379 redis:7
 4. Start the server again.
 
 On startup you should see:
+
 ```
 [NexusHub] Loaded turret: turret-nl-1 (10.0.0.1)
 [NexusHub] NexusHub enabled.
@@ -71,6 +69,7 @@ On startup you should see:
 4. Start Velocity again.
 
 On startup you should see:
+
 ```
 [NexusVelocity] VelocityRedisListener started on channel nexus:velocity
 [NexusVelocity] NexusVelocity enabled.
@@ -99,6 +98,7 @@ NexusHubPlugin.getInstance().registerGame(new MyGame());
 ```
 
 Declare the dependency in `plugin.yml`:
+
 ```yaml
 depend: [NexusHub]
 ```
