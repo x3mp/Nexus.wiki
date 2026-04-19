@@ -10,7 +10,22 @@
 
 ---
 
-## 1. Build Nexus
+## Option A: Download Release JARs (recommended)
+
+Download the latest pre-built JARs from the [Releases page](../../releases):
+
+| JAR                    | Destination                  |
+| ---------------------- | ---------------------------- |
+| `nexus-hub-*.jar`      | Hub server `plugins/` folder |
+| `nexus-velocity-*.jar` | Velocity `plugins/` folder   |
+
+Then skip to [step 2](#2-install-redis).
+
+---
+
+## Option B: Build from Source
+
+For developers who want to modify Nexus or depend on `nexus-api` in their own plugins.
 
 Clone the repository and build all modules:
 
